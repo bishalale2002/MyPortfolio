@@ -3,7 +3,7 @@ function Navbar() {
     <nav className="navbar navbar-expand-lg bg-white sticky-top shadow-sm">
       <div className="container">
         <a className="navbar-brand fw-bold" href="#">
-          Bishal
+          Bishal Aale Magar
         </a>
 
         <button

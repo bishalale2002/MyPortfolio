@@ -1,69 +1,157 @@
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 body {
   background: #ffffff;
   color: #0f172a;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
-/* HERO */
+/* ---------------- HERO ---------------- */
 .hero-section {
-  padding: 100px 0;
+  /* Keep only styles specific to hero-section that aren't covered by py-5 */
+  /* If py-5 fully covers padding, this might be redundant or could be removed */
+  /* For now, keeping it as it was provided */
 }
 
-.hero-image {
-  max-width: 420px;
+.profile-pic {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50% !important;
+  border: 4px solid #e5e7eb;
+  display: block;
+  margin: auto;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* PROJECTS */
+.profile-pic:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* ---------------- SKILLS ---------------- */
+/* This new class applies the background to the skills section */
+.skills-section-bg {
+  background: #f8fafc; /* Matches your previous .section.light background */
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); /* Responsive grid */
+  gap: 1.5rem; /* Spacing between skill cards */
+  /* Removed max-width and margin: 0 auto; to align left with container's content */
+  /* Removed justify-content: center; as start is default and aligns left */
+}
+
+.skill-card {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 1rem 0.5rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #334155;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+  border-color: #3b82f6;
+  color: #1e40af;
+}
+
+/* ---------------- PROJECTS ---------------- */
 .projects-section {
-  padding: 100px 0;
+  padding: 100px 0; /* You might consider changing this to py-5 if you want all section paddings to be consistent */
   background: #f8fafc;
 }
 
 .project-card {
-  background: white;
+  background: #ffffff;
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+  border: 1px solid #e5e7eb;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
 }
 
 .project-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  box-shadow: 0 24px 50px rgba(0,0,0,0.12);
 }
 
-.project-image {
-  height: 180px;
-  background: linear-gradient(135deg, #6366f1, #4f46e5);
-}
-
-/* CONTACT */
-.contact-section {
-  padding: 100px 0;
-}
-.project-card {
-  border-radius: 12px;
-  overflow: hidden;
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  transition: transform 0.25s ease, box-shadow 0.25s ease;
-}
-
-.project-card:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 20px 30px rgba(0, 0, 0, 0.08);
-}
-
-/* PROJECT IMAGE */
-.project-image {
-  height: 180px;           /* 👈 controls image size */
+/* PROJECT IMAGE (FIXED SIZE) */
+.project-img {
   width: 100%;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  border-bottom: 1px solid #e5e7eb;
+  height: 180px !important;
+  max-height: 180px;
+  object-fit: cover;
+  display: block;
 }
-@media (max-width: 768px) {
-  .project-image {
-    height: 150px;
-  }
+
+
+/* FEATURED */
+.featured {
+  border: 2px solid #facc15;
+}
+
+/* ---------------- HOBBIES ---------------- */
+/* Your Hobbies section itself should be using py-5 for consistency, as per your description */
+/* If it's still: <section className="py-5">, then no CSS changes needed for its section */
+
+.hobby-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 14px;
+}
+
+.hobby-grid img {
+  width: 100%;
+  height: 120px !important;
+  max-height: 120px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.hobby-grid img:hover {
+  transform: scale(1.05);
+}
+
+/* FULLSCREEN VIEW */
+.hobby-view {
+  position: fixed;
+  inset: 0;
+  background: #000;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hobby-view img {
+  max-width: 90vw;
+  max-height: 80vh;
+  object-fit: contain;
+}
+
+.back-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: #ffffff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
 }

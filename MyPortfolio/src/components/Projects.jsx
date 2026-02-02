@@ -2,79 +2,90 @@ function Projects() {
   const projects = [
     {
       title: "ShopLunch (Bidding System)",
-      description:
-        "Full-stack MERN application with real-time bidding, authentication, admin panel, and order management.",
+      desc: "MERN app with real-time bidding, authentication, admin panel, and order management. This project demonstrates a comprehensive full-stack application with advanced features.", // Slightly longer description for testing layout
       image: "/project1.JPG",
-      tech: ["React", "Node.js", "MongoDB", "Express"],
-      github: "https://github.com/yourusername/shoplunch",
+      featured: true, // This will now just apply a visual style, not change column width
+      github: "https://github.com/bishalale2002/shoplunch",
       live: "https://shoplunch.vercel.app",
     },
     {
       title: "Green Plant",
-      description:
-        "Modern eco-friendly plant e-commerce website with clean UI and responsive design.",
+      desc: "Eco-friendly plant e-commerce site with clean UI and responsive design.",
       image: "/project2.JPG",
-      tech: ["React", "Bootstrap"],
-      github: "https://github.com/yourusername/green-plant",
+      featured: false,
+      github: "https://github.com/bishalale2002/green-plant",
       live: "https://greenplant.vercel.app",
     },
+    // {
+    //   title: "Another Project Idea",
+    //   desc: "A description for another project, ensuring that the text content varies slightly to test equal height.",
+    //   image: "https://via.placeholder.com/400x180", // Placeholder image
+    //   featured: false,
+    //   github: "#",
+    //   live: "#",
+    // },
+    // {
+    //   title: "Yet Another Project",
+    //   desc: "This project explores new technologies and design patterns, focusing on user experience.",
+    //   image: "https://via.placeholder.com/400x180", // Placeholder image
+    //   featured: true, // Another featured project
+    //   github: "#",
+    //   live: "#",
+    // },
+    // {
+    //   title: "Fifth Project Example",
+    //   desc: "A small utility application built with modern JavaScript frameworks.",
+    //   image: "https://via.placeholder.com/400x180", // Placeholder image
+    //   featured: false,
+    //   github: "#",
+    //   live: "#",
+    // },
+    // Add more projects here
   ];
 
   return (
-    <section id="projects" className="py-5 bg-white">
+    <section id="projects" className="projects-section">
       <div className="container">
-        <div className="text-center mb-5">
-          <h2 className="fw-bold">Projects</h2>
-          <p className="text-muted">Some things I’ve built recently</p>
-        </div>
+        <h2 className="fw-bold text-center mb-5">Projects</h2>
 
-        <div className="row g-4">
-          {projects.map((project, index) => (
-            <div className="col-md-6 col-lg-4" key={index}>
-              <div className="card h-100 shadow-sm border-0">
-
-                {/* IMAGE */}
+        <div className="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 d-flex align-items-stretch"> {/* Modified row classes */}
+          {projects.map((p, i) => (
+            <div
+              key={i}
+              className="col d-flex h-100" // Simplified column class
+            >
+              <div className={`project-card ${p.featured ? "featured" : ""}`}>
+                
                 <img
-                  src={project.image}
-                  alt={project.title}
-                  className="card-img-top"
-                  style={{
-                    height: "200px",
-                    objectFit: "cover",
-                  }}
+                  src={p.image}
+                  alt={p.title}
+                  className="project-img"
                 />
 
-                <div className="card-body d-flex flex-column">
-                  <h5 className="fw-semibold">{project.title}</h5>
-                  <p className="text-muted small flex-grow-1">
-                    {project.description}
-                  </p>
+                <div className="p-4 d-flex flex-column">
+                  {p.featured && (
+                    <span className="badge bg-warning text-dark mb-2">
+                      ⭐ Featured Project
+                    </span>
+                  )}
 
-                  <div className="d-flex flex-wrap gap-2 mb-3">
-                    {project.tech.map((t, i) => (
-                      <span
-                        key={i}
-                        className="badge rounded-pill bg-light text-dark border"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
+                  <h5 className="fw-semibold">{p.title}</h5>
+                  <p className="text-muted small flex-grow-1">{p.desc}</p>
 
-                  <div className="d-flex gap-2">
+                  <div className="d-flex gap-3 mt-auto">
                     <a
-                      href={project.github}
+                      href={p.github}
                       target="_blank"
                       rel="noreferrer"
-                      className="btn btn-outline-dark btn-sm w-50"
+                      className="btn btn-sm btn-outline-dark"
                     >
                       GitHub
                     </a>
                     <a
-                      href={project.live}
+                      href={p.live}
                       target="_blank"
                       rel="noreferrer"
-                      className="btn btn-primary btn-sm w-50"
+                      className="btn btn-sm btn-primary"
                     >
                       Live
                     </a>
