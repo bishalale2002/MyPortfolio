@@ -7,8 +7,7 @@ function Hero() {
           <div className="col-md-7">
             <h1 className="fw-bold">Hi, I’m Bishal</h1>
             <p className="text-muted mt-3">
-              Full Stack MERN Developer building real-world apps with clean UI
-              and solid backend logic.
+              Full Stack MERN Developer building real-world apps mainly foused on Backend ???
             </p>
           </div>
 

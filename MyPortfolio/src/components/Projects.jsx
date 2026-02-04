@@ -13,7 +13,7 @@ function Projects() {
       desc: "Eco-friendly plant e-commerce site with clean UI and responsive design.",
       image: "/project2.JPG",
       featured: false,
-      github: "https://github.com/bishalale2002/green-plant",
+      github: "https://github.com/bishalale2002/Green-Plant-Store.git",
       live: "https://greenplant.vercel.app",
     },
     // {

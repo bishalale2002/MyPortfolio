@@ -5,7 +5,7 @@ export default function About() {
       <p>
         I’m a full-stack developer and student actively seeking internship
         opportunities. I enjoy building clean, scalable web applications
-        using modern technologies.
+        using modern technologies. mailny Focused on Backend ???
       </p>
     </section>
   );

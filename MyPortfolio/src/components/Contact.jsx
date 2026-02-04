@@ -11,7 +11,7 @@ function Contact() {
           href="mailto:bishal@example.com"
           className="btn btn-primary btn-lg"
         >
-          bishal@example.com
+      bishalalemagar12345@gmail.com
         </a>
       </div>
     </section>
